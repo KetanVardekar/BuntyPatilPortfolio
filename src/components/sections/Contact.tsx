@@ -25,6 +25,11 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    const text = `*New Message from Portfolio*\n\n*Name:* ${formState.name}\n*Email:* ${formState.email}\n*Subject:* ${formState.subject}\n\n*Message:*\n${formState.message}`;
+    const waUrl = `https://wa.me/918866851979?text=${encodeURIComponent(text)}`;
+    window.open(waUrl, "_blank");
+
     setSubmitted(true);
     setTimeout(() => setSubmitted(false), 3000);
     setFormState({ name: "", email: "", subject: "", message: "" });
@@ -141,10 +146,10 @@ export default function Contact() {
                     <CheckCircle2 className="w-8 h-8 text-green-600 dark:text-green-400" />
                   </div>
                   <h4 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
-                    Message Sent!
+                    WhatsApp Opened!
                   </h4>
                   <p className="text-slate-500 dark:text-slate-400 text-sm">
-                    Thanks for reaching out. I&apos;ll get back to you soon.
+                    Your message is ready in WhatsApp — just hit send!
                   </p>
                 </motion.div>
               ) : (
